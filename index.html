@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <title>Kyro Dev — portofolio web developer pemula</title>
-<meta name="description" content="Portofolio Kyro Dev, web developer pemula yang sedang belajar HTML, CSS, JavaScript, SVG, dan three.js.">
+<meta name="description" content="Portofolio Kyro Dev, web developer pemula yang sudah paham dasar web dan sekarang belajar framework serta bahasa pemrograman besar.">
 <meta name="theme-color" content="#F4E6CB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1109" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kyro Dev — portofolio web developer pemula">
 <meta property="og:description" content="Proyek latihan dan catatan belajar seorang developer pemula, dengan tampilan retro 70s dan holografik.">
 <meta name="twitter:card" content="summary">
+<script>try{if(localStorage.getItem("kd-ui")==="glass")document.documentElement.setAttribute("data-ui","glass");}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
@@ -38,18 +39,29 @@
 <div class="wrap">
 <header class="bar">
 <a class="logo" href="#atas" aria-label="Kyro Dev, ke atas">Kyro Dev</a>
-<nav aria-label="Utama"><a href="#tentang">Tentang</a><a href="#proyek">Proyek</a><a href="#log">Log</a><a href="#kontak">Kontak</a></nav>
+<div class="uis" role="group" aria-label="Pilih tampilan: Default atau Liquid Glass UI kit">
+<button type="button" data-mode="default" aria-pressed="true">Default</button>
+<button type="button" data-mode="glass" aria-pressed="false">Liquid Glass</button>
+</div>
 </header>
+<nav class="dock" id="dock" aria-label="Utama">
+<span class="bub" aria-hidden="true"></span>
+<a href="#atas" data-k="atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><b>Beranda</b></a>
+<a href="#tentang" data-k="tentang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>Tentang</b></a>
+<a href="#proyek" data-k="proyek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><b>Proyek</b></a>
+<a href="#log" data-k="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 8h6M9 12h6"/></svg><b>Log</b></a>
+<a href="#kontak" data-k="kontak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 7 9-7"/></svg><b>Kontak</b></a>
+</nav>
 
 <main id="atas">
 <div class="hero">
 <div>
 <p class="kicker rise">Portofolio · web developer pemula</p>
-<h1 class="rise" style="transition-delay:.1s">Kyro<em>Dev.</em></h1>
-<p class="lead rise" style="transition-delay:.2s">Baru terjun ke dunia developer. Sedang belajar membangun situs dari HTML, CSS, JavaScript, SVG, dan three.js, lalu memajang hasilnya di sini.</p>
-<div class="cta rise" style="transition-delay:.3s"><a class="btn" href="#proyek">Lihat proyek</a><a href="#kontak">Hubungi saya</a></div>
+<h1 class="rise">Kyro<em>Dev.</em></h1>
+<p class="lead rise">Baru terjun ke dunia developer. Dasar web sudah saya pahami: HTML, CSS, JavaScript, SVG, three.js, dan Git. Sekarang lanjut ke framework dan bahasa pemrograman besar, hasilnya saya pajang di sini.</p>
+<div class="cta rise"><a class="btn" href="#proyek">Lihat proyek</a><a href="#kontak">Hubungi saya</a></div>
 </div>
-<div class="stage rise" style="transition-delay:.25s" role="img" aria-label="Terminal yang mengetik sendiri: kyro-dev, web developer pemula yang belajar HTML, CSS, JavaScript, SVG, dan three.js">
+<div class="stage rise" role="img" aria-label="Terminal yang mengetik sendiri: kyro-dev, web developer pemula yang sudah paham dasar web dan lanjut ke framework besar">
 <div class="term" aria-hidden="true">
 <div class="tbar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>kyro — zsh</span></div>
 <div id="ht" class="tbody"></div>
@@ -93,6 +105,7 @@
 <li><time datetime="2026-11">Nov 2026</time><div>Membuat shader three.js pertama: simpul 3D yang warnanya berubah mengikuti sudut pandang.</div></li>
 <li><time datetime="2026-11">Nov 2026</time><div>Belajar menggambar lengkung pelangi dengan path SVG dan menganimasikannya.</div></li>
 <li><time datetime="2026-12">Des 2026</time><div>Menyusun portofolio ini dan menambahkan layar pembuka bergaya terminal.</div></li>
+<li><time datetime="2026-12">Des 2026</time><div>Dasar web selesai: HTML, CSS, JavaScript, SVG, three.js, serta Git dan GitHub. Lanjut ke framework dan bahasa besar.</div></li>
 </ul>
 </section>
 
@@ -100,11 +113,21 @@
 <section id="skill">
 <h2>Sedang diasah</h2>
 <dl>
-<dt>HTML dan CSS</dt><dd>Dasar</dd>
-<dt>JavaScript</dt><dd>Belajar</dd>
-<dt>SVG</dt><dd>Belajar</dd>
-<dt>three.js</dt><dd>Baru mulai</dd>
-<dt>Git dan GitHub</dt><dd>Baru mulai</dd>
+<dt>React</dt><dd>Framework</dd>
+<dt>Next.js</dt><dd>Framework</dd>
+<dt>Laravel</dt><dd>Framework</dd>
+<dt>TypeScript</dt><dd>Bahasa</dd>
+<dt>Python</dt><dd>Bahasa</dd>
+<dt>Java</dt><dd>Bahasa</dd>
+</dl>
+<h3 class="sub">Sudah dipahami</h3>
+<dl>
+<dt>HTML</dt><dd>Selesai</dd>
+<dt>CSS</dt><dd>Selesai</dd>
+<dt>JavaScript</dt><dd>Selesai</dd>
+<dt>SVG</dt><dd>Selesai</dd>
+<dt>three.js</dt><dd>Selesai</dd>
+<dt>Git dan GitHub</dt><dd>Selesai</dd>
 </dl>
 </section>
 

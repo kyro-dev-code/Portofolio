@@ -22,7 +22,7 @@ fragmentShader:'varying vec2 vUv;uniform sampler2D tex;uniform float uT;void mai
 'float s=exp(-pow((vUv.x*.7+vUv.y*.3-mod(uT*.4,2.2)+.6)*7.,2.));'+
 'gl_FragColor=vec4(t.rgb+h*.14+s*.4,1.);}'});
 function go(){mesh=new THREE.Mesh(geo,mat);sc.add(mesh);
-function f(now){if(!run)return;var t=now/1000;mat.uniforms.uT.value=reduce?.3:t;
+function f(now){if(!run)return;var t=now/1000;mat.uniforms.uT.value=.3;
 mesh.rotation.y=reduce?0:Math.sin(t*1.1)*.5;mesh.rotation.x=reduce?0:Math.sin(t*.7)*.12;
 r.render(sc,cam);if(!reduce)requestAnimationFrame(f);}
 requestAnimationFrame(f);}
@@ -38,7 +38,7 @@ function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
 var ht=document.getElementById('ht'),vis=true,heroOn=false;
 new IntersectionObserver(function(en){vis=en[0].isIntersecting;}).observe(ht);
 var HS=[['whoami',['kyro-dev · web developer pemula']],
-['cat belajar.txt',['html  css  javascript','svg   three.js','git   github (baru mulai)']],
+['cat belajar.txt',['selesai: html css js svg','selesai: three.js git github','lanjut : framework & bahasa besar']],
 ['ls proyek/',['portofolio/  kalkulator-cicilan/','daftar-tugas/']],
 ['git log --oneline -3',['a1f3c9e menambah splash terminal','7bd20e4 shader three.js pertama','c04a8d1 lengkung pelangi svg']],
 ['echo "ayo kolaborasi"',['ayo kolaborasi']]];
@@ -69,15 +69,16 @@ heroLoop();
 var at=document.getElementById('at'),abVis=false,abOn=false;
 var AB=[
 ['cat tentang.txt',['Kyro Dev, web developer pemula.','Baru mulai belajar jadi developer.','Halaman ini isinya hasil latihan','dan catatan belajar saya.']],
-['neofetch',['kyro@macbook','------------','role   : web developer pemula','stack  : html css js svg three.js','style  : retro 70s x holografik','status : masih belajar']],
+['neofetch',['kyro@macbook','------------','role   : web developer pemula','dasar  : html css js svg three.js','style  : retro 70s x holografik','status : lanjut ke framework besar']],
 ['cat target.txt',['tiap minggu, selesaikan satu hal','kecil lalu tulis apa yang dipelajari.']],
 ['cat stack.txt',['html  : kerangka halaman','css   : warna, layout, animasi','js    : bikin halaman bergerak','svg   : gambar yang tetap tajam','three : objek 3D di browser']],
-['ls belajar/',['html/  css/  javascript/','svg/  three.js/  git/']],
+['ls selesai/',['html/  css/  javascript/','svg/  three.js/  git/']],
+['ls lanjut/',['react/  next.js/  laravel/','typescript/  python/  java/']],
 ['cat kebiasaan.txt',['1. coding sedikit tiap hari','2. catat error yang ketemu','3. selesaikan proyek kecil dulu','4. minta masukan dari orang lain']],
 ['git status',['On branch belajar','Changes not staged for commit:','  modified: portofolio.html','  modified: terminal.js']],
 ['cat pelajaran.txt',['baca pesan error sampai habis','satu masalah, satu commit','tanya setelah mencoba sendiri']],
 ['ls proyek/',['portofolio/  kalkulator-cicilan/','daftar-tugas/']],
-['cat rencana.txt',['bulan ini   : rapikan portofolio','bulan depan : belajar git rutin','nanti       : proyek bareng teman']],
+['cat rencana.txt',['bulan ini   : rapikan portofolio','bulan depan : mulai belajar react','nanti       : bahasa & framework besar']],
 ['fortune',['Bug itu guru yang galak,','tapi selalu jujur.']],
 ['cat motto.txt',['code · build · innovate']],
 ['cat pesan.txt',['ada ide proyek kecil atau magang?','kirim pesan lewat form di bawah.']],
@@ -107,7 +108,7 @@ var sp=document.getElementById('splash'),tb=document.getElementById('tb'),done=f
 try{if(sessionStorage.getItem('kd'))seen=true;else sessionStorage.setItem('kd','1');}catch(e){}
 function end(now){if(done)return;done=true;document.body.classList.remove('splashing');document.body.classList.add('ready');startHero();checkAbout();
 if(now||reduce){stopKnot();sp.remove();return;}
-sp.classList.add('out');setTimeout(function(){stopKnot();sp.remove();},950);}
+sp.classList.add('out');setTimeout(function(){stopKnot();sp.remove();},600);}
 document.getElementById('skip').addEventListener('click',function(){end(false);});
 function sleep(ms){return new Promise(function(res,rej){setTimeout(function(){if(done)rej(0);else res();},ms);});}
 function line(h){var x=document.createElement('div');x.innerHTML=h;tb.appendChild(x);tb.scrollTop=tb.scrollHeight;return x;}
@@ -147,6 +148,43 @@ await sleep(700);
 end(false);
 })().catch(function(){});
 }
+
+/* dock liquid glass */
+(function(){
+var dock=document.getElementById('dock'),bub=dock.querySelector('.bub'),items=[].slice.call(dock.querySelectorAll('a')),cur=null;
+function place(k,anim){
+var it=items.filter(function(a){return a.dataset.k===k;})[0];
+if(!it||cur===it)return;
+items.forEach(function(a){a.removeAttribute('aria-current');});
+it.setAttribute('aria-current','true');cur=it;
+bub.style.width=it.offsetWidth+'px';bub.style.transform='translateX('+it.offsetLeft+'px)';
+}
+var ids=['tentang','proyek','log','skill','kontak'],map={tentang:'tentang',proyek:'proyek',log:'log',skill:'log',kontak:'kontak'};
+function spy(){
+var k='atas',y=window.innerHeight*.45;
+ids.forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=y)k=map[id];});
+if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)k='kontak';
+place(k,true);
+}
+function redo(){var c=cur;cur=null;if(c)place(c.dataset.k,false);}
+var tick=false;
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;spy();});}},{passive:true});
+window.addEventListener('resize',redo);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redo);
+place('atas',false);spy();
+})();
+
+/* pilihan UI: default atau liquid glass */
+(function(){
+var root=document.documentElement,btns=[].slice.call(document.querySelectorAll('.uis button'));
+function setUI(u,save){
+if(u==='glass')root.setAttribute('data-ui','glass');else root.removeAttribute('data-ui');
+btns.forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.mode==='glass')===(u==='glass')));});
+if(save){try{localStorage.setItem('kd-ui',u);}catch(e){}}
+}
+btns.forEach(function(b){b.addEventListener('click',function(){setUI(b.dataset.mode,true);});});
+setUI(root.getAttribute('data-ui')==='glass'?'glass':'default',false);
+})();
 
 /* kontak */
 var soc=document.getElementById('soc'),any=false;
