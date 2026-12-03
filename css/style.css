@@ -73,7 +73,7 @@ label{display:block;font-weight:700;margin:0 0 .35rem;font-size:.95rem}
 input,select,textarea{width:100%;font:inherit;color:var(--fg);background:transparent;border:2px solid var(--fg);border-radius:.5rem;padding:.7rem .8rem;margin-bottom:1.1rem}
 textarea{min-height:6rem;resize:vertical}
 #ok{margin-top:1rem;font-weight:700;color:var(--teal)}
-footer{padding:2rem 0 7rem;color:var(--muted);font-size:.9rem;border-top:2px solid var(--line)}
+footer{padding:0 0 7rem}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rows b,:root:not([data-theme="light"]) .log time,:root:not([data-theme="light"]) #ok{color:#7fc4bd}}
 @media (min-width:52rem){.hero{grid-template-columns:1.1fr .9fr}.two{grid-template-columns:1fr 1fr}.about{grid-template-columns:auto 1fr}
 .rows li{grid-template-columns:15rem 1fr;align-items:start}.log li{grid-template-columns:9rem 1fr}}
